@@ -16,7 +16,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(notifier.dispose);
 
   return GoRouter(
-    initialLocation: '/login',
+    initialLocation: '/reports',
     refreshListenable: notifier,
     redirect: (context, state) {
       final authState = ref.read(authNotifierProvider);
@@ -27,7 +27,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isOnLogin = state.matchedLocation == '/login';
 
       if (!isAuthenticated && !isOnLogin) return '/login';
-      if (isAuthenticated && isOnLogin) return '/assets';
+      if (isAuthenticated && isOnLogin) return '/reports';
       return null;
     },
     routes: [

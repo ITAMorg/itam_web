@@ -15,7 +15,7 @@ class AuthNotifier extends _$AuthNotifier {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
       final user = await ref.read(authRepositoryProvider).login(email, password);
-      if (user.role != 'ADMIN') {
+      if (user.role != 'ADMIN' && user.role != 'TECHNICIAN') {
         throw Exception('Accès réservé aux administrateurs ITAM.');
       }
       return user;
