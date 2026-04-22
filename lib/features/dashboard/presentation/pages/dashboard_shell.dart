@@ -27,10 +27,9 @@ class DashboardShell extends ConsumerWidget {
             ],
           ),
 
-          // Overlay transparent par-dessus le contenu quand sidebar ouverte
           if (!isCollapsed)
             Positioned(
-              left: 231, // juste après la sidebar
+              left: 231,
               top: 0,
               right: 0,
               bottom: 0,
@@ -65,7 +64,6 @@ class _Sidebar extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // En-tête
           SizedBox(
             height: 72,
             child: Padding(
@@ -124,6 +122,13 @@ class _Sidebar extends ConsumerWidget {
             isCollapsed: isCollapsed,
           ),
           _NavItem(
+            icon: LucideIcons.clipboardList,
+            label: 'Tickets',
+            path: '/tickets',
+            isSelected: location.startsWith('/tickets'),
+            isCollapsed: isCollapsed,
+          ),
+          _NavItem(
             icon: LucideIcons.users,
             label: 'Utilisateurs',
             path: '/users',
@@ -131,17 +136,30 @@ class _Sidebar extends ConsumerWidget {
             isCollapsed: isCollapsed,
           ),
           _NavItem(
-            icon: LucideIcons.clipboardList,
-            label: 'Tickets',
-            path: '/tickets',
-            isSelected: location.startsWith('/tickets'),
+            icon: LucideIcons.building2,
+            label: 'Secteurs',
+            path: '/sectors',
+            isSelected: location.startsWith('/sectors'),
+            isCollapsed: isCollapsed,
+          ),
+          _NavItem(
+            icon: LucideIcons.tag,
+            label: 'Types d\'assets',
+            path: '/asset-types',
+            isSelected: location.startsWith('/asset-types'),
+            isCollapsed: isCollapsed,
+          ),
+          _NavItem(
+            icon: LucideIcons.truck,
+            label: 'Fournisseurs',
+            path: '/suppliers',
+            isSelected: location.startsWith('/suppliers'),
             isCollapsed: isCollapsed,
           ),
 
           const Spacer(),
           const Divider(color: Color(0xFF3D3D3D), height: 1),
 
-          // Profil + déconnexion
           Padding(
             padding: const EdgeInsets.all(12),
             child: isCollapsed

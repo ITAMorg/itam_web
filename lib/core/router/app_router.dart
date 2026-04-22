@@ -8,6 +8,9 @@ import '../../features/assets/presentation/pages/assets_screen.dart';
 import '../../features/users/presentation/pages/users_screen.dart';
 import '../../features/tickets/presentation/pages/tickets_screen.dart';
 import '../../features/reports/presentation/pages/reports_screen.dart';
+import '../../features/sectors/presentation/pages/sectors_screen.dart';
+import '../../features/suppliers/presentation/pages/suppliers_screen.dart';
+import '../../features/asset_types/presentation/pages/asset_types_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final notifier = ValueNotifier<int>(0);
@@ -53,6 +56,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/reports',
             builder: (context, state) => const ReportsPage(),
+          ),
+          GoRoute(
+            path: '/sectors',
+            builder: (context, state) => const SectorsPage(),
+          ),
+          GoRoute(
+            path: '/asset-types',
+            builder: (context, state) => const AssetTypesPage(),
+          ),
+          GoRoute(
+            path: '/suppliers',
+            builder: (context, state) => const SuppliersPage(),
           ),
         ],
       ),
