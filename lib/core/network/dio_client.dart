@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'token_store.dart';
 
 const String kBaseUrl = 'http://localhost:3000/api';
 
@@ -11,8 +12,6 @@ final secureStorageProvider = Provider<FlutterSecureStorage>((ref) {
 });
 
 final dioProvider = Provider<Dio>((ref) {
-  final storage = ref.read(secureStorageProvider);
-
   final dio = Dio(
     BaseOptions(
       baseUrl: kBaseUrl,
@@ -25,7 +24,7 @@ final dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(
     QueuedInterceptorsWrapper(
       onRequest: (options, handler) async {
-        final token = await storage.read(key: 'accessToken');
+        final token = TokenStore.get();
         if (token != null && token.isNotEmpty) {
           options.headers['Authorization'] = 'Bearer $token';
         }

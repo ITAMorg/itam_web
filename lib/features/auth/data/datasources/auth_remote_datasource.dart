@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import '../../../../core/network/token_store.dart';
 
 class AuthRemoteDatasource {
   final Dio _dio;
@@ -23,6 +24,10 @@ class AuthRemoteDatasource {
     required String userEmail,
     required String userRole,
   }) async {
+    // Stocke en mémoire immédiatement
+    TokenStore.set(accessToken);
+
+    // Stocke aussi dans le storage pour la persistance
     await _storage.write(key: 'accessToken', value: accessToken);
     await _storage.write(key: 'refreshToken', value: refreshToken);
     await _storage.write(key: 'userId', value: userId);
@@ -32,8 +37,15 @@ class AuthRemoteDatasource {
   }
 
   Future<Map<String, String?>> getStoredSession() async {
+    final accessToken = await _storage.read(key: 'accessToken');
+
+    // Restaure en mémoire si trouvé dans le storage
+    if (accessToken != null) {
+      TokenStore.set(accessToken);
+    }
+
     return {
-      'accessToken': await _storage.read(key: 'accessToken'),
+      'accessToken': accessToken,
       'refreshToken': await _storage.read(key: 'refreshToken'),
       'userId': await _storage.read(key: 'userId'),
       'userName': await _storage.read(key: 'userName'),
@@ -43,6 +55,7 @@ class AuthRemoteDatasource {
   }
 
   Future<void> clearSession() async {
+    TokenStore.clear();
     await _storage.deleteAll();
   }
 }
