@@ -11,6 +11,7 @@ import '../../features/reports/presentation/pages/reports_screen.dart';
 import '../../features/sectors/presentation/pages/sectors_screen.dart';
 import '../../features/suppliers/presentation/pages/suppliers_screen.dart';
 import '../../features/asset_types/presentation/pages/asset_types_screen.dart';
+import '../../features/assets/presentation/pages/asset_detail_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final notifier = ValueNotifier<int>(0);
@@ -44,6 +45,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/assets',
             builder: (context, state) => const AssetsPage(),
+          ),
+          GoRoute(
+            path: '/assets/:id',
+            builder: (context, state) {
+              final id = int.parse(state.pathParameters['id']!);
+              return AssetDetailPage(assetId: id);
+            },
           ),
           GoRoute(
             path: '/users',
