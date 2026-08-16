@@ -417,7 +417,7 @@ void _showUserDialog(BuildContext context, WidgetRef ref, {User? user}) {
                     children: [
                       Switch(
                         value: isActive ?? true,
-                        activeColor: const Color(0xFF1D4ED8),
+                        activeThumbColor: const Color(0xFF1D4ED8),
                         onChanged: (v) => setState(() => isActive = v),
                       ),
                       const SizedBox(width: 8),

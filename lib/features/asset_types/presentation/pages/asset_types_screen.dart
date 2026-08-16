@@ -544,39 +544,6 @@ void _showDeleteDialog(
   );
 }
 
-class _DialogField extends StatelessWidget {
-  final TextEditingController ctrl;
-  final String label;
-  final String hint;
-  final bool required;
-
-  const _DialogField({
-    required this.ctrl,
-    required this.label,
-    required this.hint,
-    this.required = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: const TextStyle(color: Color(0xFFB2B2B2), fontSize: 13)),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: ctrl,
-          style: const TextStyle(color: Colors.white, fontSize: 14),
-          decoration: InputDecoration(hintText: hint),
-          validator: required
-              ? (v) => v == null || v.isEmpty ? '$label requis' : null
-              : null,
-        ),
-      ],
-    );
-  }
-}
-
 IconData _iconFromKey(String key) {
   return _kIcons.firstWhere(
     (e) => e.$2 == key,
