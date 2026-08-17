@@ -17,32 +17,26 @@ updates:
     commit-message:
       prefix: "chore(deps)"
       prefix-development: "chore(deps-dev)"
-    groups:
-      runtime-patch-minor:
-        dependency-type: "production"
-        update-types:
-          - "minor"
-          - "patch"
-      codegen-patch-minor:
-        dependency-type: "development"
-        update-types:
-          - "minor"
-          - "patch"
-    ignore:
-      - dependency-name: "freezed"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "freezed_annotation"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "riverpod_generator"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "riverpod_annotation"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "flutter_riverpod"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "json_serializable"
-        update-types: ["version-update:semver-major"]
 
-  # ─── Actions GitHub utilisées par la CI ──────────────────────────────────
+    ignore:
+      - dependency-name: "build_runner"
+      - dependency-name: "freezed"
+      - dependency-name: "freezed_annotation"
+      - dependency-name: "json_serializable"
+      - dependency-name: "json_annotation"
+      - dependency-name: "riverpod_generator"
+      - dependency-name: "riverpod_annotation"
+      - dependency-name: "flutter_riverpod"
+
+    groups:
+      pub-patch-minor:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ─── Actions GitHub (inactif tant qu'aucun workflow n'existe) ────────────
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
